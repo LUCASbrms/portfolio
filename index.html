@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Lucas Carlos Borges</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a developer's page read like an API — hero is a live request/response, projects are documented resources with their real routes. */
+:root{
+  --bg:#F1F3F6;
+  --surface:#FFFFFF;
+  --ink:#16202A;
+  --muted:#5A6673;
+  --line:#D7DDE4;
+  --accent:#2C5A87;      /* azul do elefante do Postgres, levemente escurecido */
+  --accent-soft:#E2EAF3;
+  --get:#1F7A55;
+  --post:#B25E12;
+  --put:#6A4AA8;
+  --del:#B23A3A;
+  --code-bg:#16202A;
+  --code-fg:#DCE3EA;
+  --code-dim:#7C8B99;
+  --code-key:#8DB8E3;
+  --code-str:#E8C17A;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F151B; --surface:#161E26; --ink:#E6ECF1; --muted:#97A4B1; --line:#26323D;
+    --accent:#8DB8E3; --accent-soft:#1C2B3A;
+    --get:#5CC79A; --post:#E9A35E; --put:#B69CF0; --del:#F08A8A;
+    --code-bg:#0A0F14; --code-fg:#DCE3EA; --code-dim:#6E7D8B; --code-key:#8DB8E3; --code-str:#E8C17A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F151B; --surface:#161E26; --ink:#E6ECF1; --muted:#97A4B1; --line:#26323D;
+  --accent:#8DB8E3; --accent-soft:#1C2B3A;
+  --get:#5CC79A; --post:#E9A35E; --put:#B69CF0; --del:#F08A8A;
+  --code-bg:#0A0F14; --code-fg:#DCE3EA; --code-dim:#6E7D8B; --code-key:#8DB8E3; --code-str:#E8C17A;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--f-body); font-size:1rem; line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:68rem; margin:0 auto}
+a{color:var(--accent); text-underline-offset:3px}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spacing:-0.02em}
+p{margin:0}
+.mono{font-family:var(--f-mono)}
+.label{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+/* top bar */
+.top{display:flex; justify-content:space-between; align-items:center; gap:1rem; padding-block:1.5rem; flex-wrap:wrap}
+.top .handle{font-family:var(--f-mono); font-size:.875rem; color:var(--muted)}
+.top nav{display:flex; gap:1.25rem; flex-wrap:wrap}
+.top nav a{color:var(--ink); text-decoration:none; font-size:.9rem}
+.top nav a:hover{color:var(--accent)}
+
+/* hero */
+.hero{display:grid; grid-template-columns:1.1fr 1fr; gap:3rem; align-items:center; padding-block:3rem 4.5rem}
+.hero > *{min-width:0}
+.hero h1{font-size:clamp(2.6rem, 6.5vw, 4.6rem); line-height:.98; font-weight:800}
+.hero h1 span{display:block; color:var(--accent)}
+.hero .role{margin-top:1.25rem; font-size:1.15rem; font-weight:500}
+.hero .pitch{margin-top:1rem; color:var(--muted); max-width:34rem}
+.hero .meta{margin-top:1.75rem; display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; font-size:.9rem; color:var(--muted)}
+.hero .meta b{color:var(--ink); font-weight:600}
+.cta{margin-top:2rem; display:flex; gap:.75rem; flex-wrap:wrap}
+.btn{display:inline-flex; align-items:center; gap:.5rem; padding:.7rem 1.15rem; border-radius:8px; font-weight:600; font-size:.95rem; text-decoration:none; border:1px solid var(--line); color:var(--ink); background:var(--surface)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:var(--bg)}
+.btn:hover{border-color:var(--accent)}
+
+/* terminal card */
+.term{background:var(--code-bg); color:var(--code-fg); border-radius:12px; font-family:var(--f-mono); font-size:.82rem; line-height:1.7; overflow:hidden; box-shadow:0 20px 50px -24px rgba(16,32,48,.45)}
+.term-bar{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 1rem; border-bottom:1px solid rgba(255,255,255,.07); color:var(--code-dim); font-size:.75rem}
+.term-bar .status{color:#5CC79A}
+.term pre{margin:0; padding:1rem 1.15rem 1.25rem; overflow-x:auto; white-space:pre}
+.term .m{color:#5CC79A; font-weight:500}
+.term .k{color:var(--code-key)}
+.term .s{color:var(--code-str)}
+.term .d{color:var(--code-dim)}
+.cursor{display:inline-block; width:.55em; height:1.05em; background:var(--code-fg); vertical-align:-2px; animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.cursor{animation:none}}
+
+/* sections */
+section{padding-block:4rem; border-top:1px solid var(--line)}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:2.25rem}
+.sec-head h2{font-size:clamp(1.8rem, 3.5vw, 2.4rem); font-weight:700}
+.sec-head p{color:var(--muted); max-width:30rem; font-size:.95rem}
+
+/* projects */
+.projects{display:grid; gap:2rem}
+.proj{display:grid; grid-template-columns:1.25fr 1fr; background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.proj > *{min-width:0}
+.proj-main{padding:2rem; display:flex; flex-direction:column; gap:1.1rem}
+.proj-title{display:flex; align-items:baseline; gap:.75rem; flex-wrap:wrap}
+.proj h3{font-size:1.75rem; font-weight:800}
+.tag{font-family:var(--f-mono); font-size:.72rem; padding:.2rem .5rem; border-radius:999px; background:var(--accent-soft); color:var(--accent)}
+.proj .desc{color:var(--muted)}
+.feats{list-style:none; margin:0; padding:0; display:grid; gap:.55rem}
+.feats li{position:relative; padding-left:1.1rem; font-size:.95rem}
+.feats li::before{content:""; position:absolute; left:0; top:.65em; width:.4rem; height:.4rem; border-radius:2px; background:var(--accent)}
+.chips{display:flex; flex-wrap:wrap; gap:.4rem}
+.chip{font-family:var(--f-mono); font-size:.75rem; padding:.25rem .55rem; border:1px solid var(--line); border-radius:6px; color:var(--ink)}
+.proj-links{display:flex; gap:1.25rem; flex-wrap:wrap; margin-top:auto; padding-top:.5rem; font-size:.92rem; font-weight:600}
+
+.routes{background:var(--bg); border-left:1px solid var(--line); padding:1.5rem 1.5rem 1.25rem; display:flex; flex-direction:column; gap:.75rem}
+.routes-list{list-style:none; margin:0; padding:0; font-family:var(--f-mono); font-size:.78rem; display:grid; gap:.35rem; overflow-x:auto}
+.routes-list li{display:grid; grid-template-columns:3.6rem 1fr; gap:.5rem; white-space:nowrap}
+.verb{font-weight:500}
+.verb.get{color:var(--get)} .verb.post{color:var(--post)} .verb.put{color:var(--put)} .verb.delete{color:var(--del)}
+.routes-list .note{color:var(--muted)}
+.routes small{color:var(--muted); font-size:.78rem}
+
+/* stack */
+.stack{display:grid; grid-template-columns:repeat(4, 1fr); gap:1.5rem}
+.stack > div{min-width:0}
+.stack h3{font-family:var(--f-mono); font-size:.78rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:.9rem}
+.stack ul{list-style:none; margin:0; padding:0; display:grid; gap:.45rem}
+.stack li{font-size:.97rem}
+.stack li span{color:var(--muted); font-size:.85rem}
+
+/* formação */
+.edu{display:grid; grid-template-columns:1fr 1.4fr; gap:2.5rem; align-items:start}
+.edu > *{min-width:0}
+.edu-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.75rem}
+.edu-card h3{font-size:1.35rem; font-weight:700}
+.edu-card p{color:var(--muted); margin-top:.35rem}
+.edu-card dl{margin:1.25rem 0 0; display:grid; grid-template-columns:auto 1fr; gap:.5rem 1rem; font-size:.92rem}
+.edu-card dt{font-family:var(--f-mono); font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); padding-top:.15rem}
+.edu-card dd{margin:0}
+.edu-text p{max-width:38rem}
+.edu-text p + p{margin-top:1rem}
+
+/* contato */
+.contact{display:flex; justify-content:space-between; align-items:center; gap:2rem; flex-wrap:wrap}
+.contact h2{font-size:clamp(1.8rem, 4vw, 2.8rem); font-weight:800; max-width:32rem}
+footer{padding-block:2rem 3rem; color:var(--muted); font-size:.82rem; font-family:var(--f-mono); border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+
+@media (max-width: 860px){
+  .hero{grid-template-columns:1fr; gap:2.25rem; padding-block:1.5rem 3rem}
+  .proj{grid-template-columns:1fr}
+  .routes{border-left:0; border-top:1px solid var(--line)}
+  .stack{grid-template-columns:repeat(2, 1fr)}
+  .edu{grid-template-columns:1fr}
+}
+@media (max-width: 480px){
+  .proj-main{padding:1.5rem}
+  .stack{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <span class="handle">github.com/LUCASbrms</span>
+    <nav aria-label="Seções">
+      <a href="#projetos">Projetos</a>
+      <a href="#stack">Stack</a>
+      <a href="#formacao">Formação</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="label">Desenvolvedor Full Stack Júnior</p>
+      <h1 style="margin-top:.9rem">Lucas Carlos <span>Borges</span></h1>
+      <p class="role">Construo aplicações web de ponta a ponta com React, Node.js e PostgreSQL.</p>
+      <p class="pitch">Gosto da parte que liga as coisas: modelar o banco, escrever a API, proteger as rotas com JWT e entregar uma interface que funciona no celular. Meus projetos estão publicados e rodando, com testes automatizados no backend.</p>
+      <div class="meta">
+        <span><b>Local</b> Morrinhos do Sul, RS</span>
+        <span><b>Formação</b> ADS, ULBRA Torres</span>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#projetos">Ver projetos</a>
+        <a class="btn" href="https://github.com/LUCASbrms" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <div class="term" aria-label="Exemplo de requisição à API do portfólio">
+      <div class="term-bar"><span>GET /api/dev/lucas</span><span class="status">200 OK</span></div>
+<pre><span class="d">$</span> curl <span class="s">localhost:3000/api/dev/lucas</span>
+{
+  <span class="k">"nome"</span>: <span class="s">"Lucas Carlos Borges"</span>,
+  <span class="k">"cargo"</span>: <span class="s">"Full Stack Júnior"</span>,
+  <span class="k">"frontend"</span>: [<span class="s">"React"</span>, <span class="s">"Vite"</span>, <span class="s">"Tailwind"</span>],
+  <span class="k">"backend"</span>: [<span class="s">"Node.js"</span>, <span class="s">"Express"</span>, <span class="s">"JWT"</span>],
+  <span class="k">"banco"</span>: <span class="s">"PostgreSQL"</span>,
+  <span class="k">"testes"</span>: [<span class="s">"Jest"</span>, <span class="s">"Supertest"</span>],
+  <span class="k">"deploy"</span>: [<span class="s">"Vercel"</span>, <span class="s">"Neon"</span>],
+  <span class="k">"disponivel"</span>: <span class="k">true</span>
+}
+<span class="d">$</span> <span class="cursor"></span></pre>
+    </div>
+  </div>
+
+  <section id="projetos">
+    <div class="sec-head">
+      <h2>Projetos</h2>
+      <p>Dois sistemas completos, com frontend, API REST, banco relacional, autenticação e deploy. Ao lado de cada um, algumas rotas reais da API.</p>
+    </div>
+
+    <div class="projects">
+      <article class="proj">
+        <div class="proj-main">
+          <div class="proj-title"><h3>GYM BALANCE</h3><span class="tag">TCC</span></div>
+          <p class="desc">Sistema de gestão para academias e personal trainers, com três perfis de acesso: aluno, professor e dono. Cada perfil vê só o que precisa.</p>
+          <ul class="feats">
+            <li>Login com JWT e permissões por papel (aluno, professor, dono)</li>
+            <li>Professor monta fichas de treino e registra presença dos alunos</li>
+            <li>Mensalidades com pagamento por cartão via Stripe, confirmado por webhook</li>
+            <li>Lembretes de vencimento por e-mail, disparados por rotina agendada</li>
+            <li>Fotos de perfil salvas no PostgreSQL, funcionando também no serverless</li>
+            <li>Painel do dono com métricas de alunos e receita</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">React</span><span class="chip">Vite</span><span class="chip">Tailwind</span><span class="chip">Express 5</span><span class="chip">PostgreSQL</span><span class="chip">Stripe</span><span class="chip">Nodemailer</span><span class="chip">Jest</span><span class="chip">Vercel</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/LUCASbrms/gymbalance" target="_blank" rel="noopener">Código no GitHub</a>
+          </div>
+        </div>
+        <aside class="routes" aria-label="Rotas da API do GYM BALANCE">
+          <span class="label">Rotas da API</span>
+          <ul class="routes-list">
+            <li><span class="verb post">POST</span><span>/alunos/login</span></li>
+            <li><span class="verb get">GET</span><span>/fichas</span></li>
+            <li><span class="verb post">POST</span><span>/fichas</span></li>
+            <li><span class="verb post">POST</span><span>/presencas</span></li>
+            <li><span class="verb get">GET</span><span>/presencas/historico/:alunoId</span></li>
+            <li><span class="verb get">GET</span><span>/mensalidades</span></li>
+            <li><span class="verb put">PUT</span><span>/mensalidades/:id</span></li>
+            <li><span class="verb post">POST</span><span>/pagamento/criar-sessao</span></li>
+            <li><span class="verb post">POST</span><span>/pagamento/webhook</span></li>
+            <li><span class="verb get">GET</span><span>/uploads/imagem/:tipo/:id</span></li>
+          </ul>
+          <small>9 módulos de rotas no total. Orientação: Daniel Ricardo de Souza.</small>
+        </aside>
+      </article>
+
+      <article class="proj">
+        <div class="proj-main">
+          <div class="proj-title"><h3>Pokédex com Times</h3><span class="tag">Projeto pessoal</span></div>
+          <p class="desc">Pokédex com busca e filtros, montagem de times e um quiz. Os dados vêm da PokéAPI, mas ficam guardados no meu próprio banco para a aplicação não depender de uma API externa a cada clique.</p>
+          <ul class="feats">
+            <li>1025 Pokémon, tipos e golpes sincronizados da PokéAPI para o PostgreSQL</li>
+            <li>Times de até 6 Pokémon com 4 golpes cada, salvos por usuário</li>
+            <li>Análise do time: fraquezas, resistências e cobertura ofensiva</li>
+            <li>Quiz "Quem é esse Pokémon?" com placar, ranking e autocompletar</li>
+            <li>Express rodando como função serverless na Vercel, banco no Neon</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">React 19</span><span class="chip">React Router 7</span><span class="chip">Tailwind 4</span><span class="chip">Express 5</span><span class="chip">PostgreSQL</span><span class="chip">JWT</span><span class="chip">Jest</span><span class="chip">Neon</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/LUCASbrms/pokemon" target="_blank" rel="noopener">Código no GitHub</a>
+          </div>
+        </div>
+        <aside class="routes" aria-label="Rotas da API da Pokédex">
+          <span class="label">Rotas da API</span>
+          <ul class="routes-list">
+            <li><span class="verb post">POST</span><span>/auth/registro</span></li>
+            <li><span class="verb get">GET</span><span>/pokemon/:id/golpes</span></li>
+            <li><span class="verb post">POST</span><span>/times</span></li>
+            <li><span class="verb post">POST</span><span>/times/:id/pokemon</span></li>
+            <li><span class="verb put">PUT</span><span>/times/:id/pokemon/:membroId/golpes</span></li>
+            <li><span class="verb delete">DELETE</span><span>/times/:id/pokemon/:membroId</span></li>
+            <li><span class="verb get">GET</span><span>/times/:id/analise</span></li>
+            <li><span class="verb post">POST</span><span>/quiz/rodadas</span></li>
+            <li><span class="verb post">POST</span><span>/quiz/rodadas/:id/resposta</span></li>
+            <li><span class="verb get">GET</span><span>/quiz/ranking</span></li>
+          </ul>
+          <small>Imagem do quiz servida pela API, sem expor o nome no front.</small>
+        </aside>
+      </article>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="sec-head">
+      <h2>Stack</h2>
+      <p>O que uso no dia a dia e já coloquei em produção.</p>
+    </div>
+    <div class="stack">
+      <div>
+        <h3>Frontend</h3>
+        <ul>
+          <li>React <span>hooks, rotas</span></li>
+          <li>Vite</li>
+          <li>Tailwind CSS</li>
+          <li>JavaScript</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Backend</h3>
+        <ul>
+          <li>Node.js</li>
+          <li>Express <span>APIs REST</span></li>
+          <li>JWT e bcrypt</li>
+          <li>Stripe <span>pagamentos</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Banco de dados</h3>
+        <ul>
+          <li>PostgreSQL</li>
+          <li>SQL <span>schema, migrations</span></li>
+          <li>Neon <span>Postgres serverless</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Qualidade e deploy</h3>
+        <ul>
+          <li>Jest e Supertest</li>
+          <li>Git e GitHub</li>
+          <li>Vercel</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacao">
+    <div class="sec-head">
+      <h2>Formação</h2>
+    </div>
+    <div class="edu">
+      <div class="edu-card">
+        <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+        <p>ULBRA Torres, RS</p>
+        <dl>
+          <dt>Situação</dt><dd>Formado</dd>
+          <dt>TCC</dt><dd>GYM BALANCE</dd>
+          <dt>Orientador</dt><dd>Daniel Ricardo de Souza</dd>
+        </dl>
+      </div>
+      <div class="edu-text">
+        <p>No TCC, levei o GYM BALANCE da proposta até o deploy: levantei os requisitos com os três perfis de usuário, modelei o banco, escrevi a API e as telas, e integrei pagamento e notificações.</p>
+        <p>Depois da graduação, sigo estudando com projetos próprios, como a Pokédex, onde pratiquei consumo de API externa, cache em banco e deploy serverless.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="contact">
+      <h2>Procuro minha próxima oportunidade como desenvolvedor.</h2>
+      <div class="cta" style="margin-top:0">
+        <a class="btn primary" href="https://github.com/LUCASbrms" target="_blank" rel="noopener">github.com/LUCASbrms</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Lucas Carlos Borges</span>
+    <span>Morrinhos do Sul, RS</span>
+  </footer>
+</div>
+</body>
+</html>
