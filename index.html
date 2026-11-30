@@ -87,6 +87,8 @@ p{margin:0}
 .btn:hover{border-color:var(--accent)}
 
 /* terminal card */
+.visual{display:flex; flex-direction:column; align-items:flex-start}
+.photo{display:block; width:min(100%, 24rem); max-width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 12%; margin-left:auto; border-radius:14px; background:#0E1218; box-shadow:0 24px 60px -30px rgba(16,32,48,.55)}
 .term{background:var(--code-bg); color:var(--code-fg); border-radius:12px; font-family:var(--f-mono); font-size:.82rem; line-height:1.7; overflow:hidden; box-shadow:0 20px 50px -24px rgba(16,32,48,.45)}
 .term-bar{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 1rem; border-bottom:1px solid rgba(255,255,255,.07); color:var(--code-dim); font-size:.75rem}
 .term-bar .status{color:#5CC79A}
@@ -130,7 +132,9 @@ section{padding-block:4rem; border-top:1px solid var(--line)}
 .routes small{color:var(--muted); font-size:.78rem}
 
 /* stack */
-.stack{display:grid; grid-template-columns:repeat(4, 1fr); gap:1.5rem}
+.stack-wrap{display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:start}
+.stack-wrap > *{min-width:0}
+.stack{display:grid; grid-template-columns:repeat(2, 1fr); gap:2rem 1.5rem}
 .stack > div{min-width:0}
 .stack h3{font-family:var(--f-mono); font-size:.78rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:.9rem}
 .stack ul{list-style:none; margin:0; padding:0; display:grid; gap:.45rem}
@@ -155,6 +159,8 @@ section{padding-block:4rem; border-top:1px solid var(--line)}
 footer{padding-block:2rem 3rem; color:var(--muted); font-size:.82rem; font-family:var(--f-mono); border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap}
 
 @media (max-width: 860px){
+  .photo{width:min(100%, 22rem); margin-inline:auto}
+  .stack-wrap{grid-template-columns:1fr}
   .hero{grid-template-columns:1fr; gap:2.25rem; padding-block:1.5rem 3rem}
   .proj{grid-template-columns:1fr}
   .routes{border-left:0; border-top:1px solid var(--line)}
@@ -196,20 +202,8 @@ footer{padding-block:2rem 3rem; color:var(--muted); font-size:.82rem; font-famil
       </div>
     </div>
 
-    <div class="term" aria-label="Exemplo de requisição à API do portfólio">
-      <div class="term-bar"><span>GET /api/dev/lucas</span><span class="status">200 OK</span></div>
-<pre><span class="d">$</span> curl <span class="s">localhost:3000/api/dev/lucas</span>
-{
-  <span class="k">"nome"</span>: <span class="s">"Lucas Carlos Borges"</span>,
-  <span class="k">"cargo"</span>: <span class="s">"Full Stack Júnior"</span>,
-  <span class="k">"frontend"</span>: [<span class="s">"React"</span>, <span class="s">"Vite"</span>, <span class="s">"Tailwind"</span>],
-  <span class="k">"backend"</span>: [<span class="s">"Node.js"</span>, <span class="s">"Express"</span>, <span class="s">"JWT"</span>],
-  <span class="k">"banco"</span>: <span class="s">"PostgreSQL"</span>,
-  <span class="k">"testes"</span>: [<span class="s">"Jest"</span>, <span class="s">"Supertest"</span>],
-  <span class="k">"deploy"</span>: [<span class="s">"Vercel"</span>, <span class="s">"Neon"</span>],
-  <span class="k">"disponivel"</span>: <span class="k">true</span>
-}
-<span class="d">$</span> <span class="cursor"></span></pre>
+    <div class="visual">
+    <img class="photo" src="foto.jpg" alt="Lucas Carlos Borges de blazer claro e camisa branca, sorrindo, em fundo escuro" width="1333" height="2000">
     </div>
   </div>
 
@@ -300,6 +294,22 @@ footer{padding-block:2rem 3rem; color:var(--muted); font-size:.82rem; font-famil
       <h2>Stack</h2>
       <p>O que uso no dia a dia e já coloquei em produção.</p>
     </div>
+    <div class="stack-wrap">
+      <div class="term" aria-label="Exemplo de requisição à API do portfólio">
+        <div class="term-bar"><span>GET /api/dev/lucas</span><span class="status">200 OK</span></div>
+<pre><span class="d">$</span> curl <span class="s">localhost:3000/api/dev/lucas</span>
+{
+  <span class="k">"nome"</span>: <span class="s">"Lucas Carlos Borges"</span>,
+  <span class="k">"cargo"</span>: <span class="s">"Full Stack Júnior"</span>,
+  <span class="k">"frontend"</span>: [<span class="s">"React"</span>, <span class="s">"Vite"</span>, <span class="s">"Tailwind"</span>],
+  <span class="k">"backend"</span>: [<span class="s">"Node.js"</span>, <span class="s">"Express"</span>, <span class="s">"JWT"</span>],
+  <span class="k">"banco"</span>: <span class="s">"PostgreSQL"</span>,
+  <span class="k">"testes"</span>: [<span class="s">"Jest"</span>, <span class="s">"Supertest"</span>],
+  <span class="k">"deploy"</span>: [<span class="s">"Vercel"</span>, <span class="s">"Neon"</span>],
+  <span class="k">"disponivel"</span>: <span class="k">true</span>
+}
+<span class="d">$</span> <span class="cursor"></span></pre>
+      </div>
     <div class="stack">
       <div>
         <h3>Frontend</h3>
@@ -336,6 +346,7 @@ footer{padding-block:2rem 3rem; color:var(--muted); font-size:.82rem; font-famil
         </ul>
       </div>
     </div>
+    </div>
   </section>
 
   <section id="formacao">
@@ -361,7 +372,7 @@ footer{padding-block:2rem 3rem; color:var(--muted); font-size:.82rem; font-famil
 
   <section id="contato">
     <div class="contact">
-      <h2>Procuro minha próxima oportunidade como desenvolvedor.</h2>
+      <h2>Procuro minha primeira oportunidade como desenvolvedor.</h2>
       <div class="cta" style="margin-top:0">
         <a class="btn primary" href="https://github.com/LUCASbrms" target="_blank" rel="noopener">github.com/LUCASbrms</a>
       </div>
