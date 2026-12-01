@@ -7,7 +7,6 @@ Página pessoal com meus projetos, as tecnologias que uso e minha formação. So
 | Projeto | Descrição | Repositório |
 | --- | --- | --- |
 | GYM BALANCE | TCC: sistema de gestão de academias com perfis de aluno, professor e dono, pagamentos com Stripe e notificações por e-mail | [gymbalance](https://github.com/LUCASbrms/gymbalance) |
-| Pokédex com Times | Pokédex com montagem de times, análise de fraquezas e quiz, usando dados da PokéAPI guardados em PostgreSQL | [pokemon](https://github.com/LUCASbrms/pokemon) |
 
 ## Como foi feito
 
