@@ -148,9 +148,9 @@ section{padding-block:4rem; border-top:1px solid var(--line)}
 .stack li span{color:var(--muted); font-size:.85rem}
 
 /* formação */
-.edu{display:grid; grid-template-columns:1fr 1.4fr; gap:2.5rem; align-items:start}
+.edu{display:grid; grid-template-columns:1fr 1.4fr; gap:1rem 2.5rem; align-items:start}
 .edu > *{min-width:0}
-.edu-cards{display:grid; gap:1rem}
+.edu-text{padding-top:1.75rem}
 .edu-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.75rem}
 .edu-card h3{font-size:1.35rem; font-weight:700}
 .edu-card p{color:var(--muted); margin-top:.35rem}
@@ -173,6 +173,7 @@ footer{padding-block:2rem 3rem; color:var(--muted); font-size:.82rem; font-famil
   .routes{border-left:0; border-top:1px solid var(--line)}
   .stack{grid-template-columns:repeat(2, 1fr)}
   .edu{grid-template-columns:1fr}
+  .edu-text{padding-top:0; margin-bottom:1.25rem}
 }
 @media (max-width: 480px){
   .proj-main{padding:1.5rem}
@@ -372,29 +373,28 @@ footer{padding-block:2rem 3rem; color:var(--muted); font-size:.82rem; font-famil
       <h2>Formação</h2>
     </div>
     <div class="edu">
-      <div class="edu-cards">
-        <div class="edu-card">
-          <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
-          <p>ULBRA Torres, RS</p>
-          <dl>
-            <dt>Período</dt><dd>2023 a 2026, concluído</dd>
-            <dt>TCC</dt><dd>GYM BALANCE</dd>
-            <dt>Orientador</dt><dd>Daniel Ricardo de Souza</dd>
-          </dl>
-        </div>
-        <div class="edu-card">
-          <h3>Inglês</h3>
-          <p>Yázigi Torres</p>
-          <dl>
-            <dt>Nível</dt><dd>Pré-intermediário</dd>
-            <dt>Carga</dt><dd>100 horas</dd>
-            <dt>Conclusão</dt><dd>Julho de 2025</dd>
-          </dl>
-        </div>
+      <div class="edu-card">
+        <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+        <p>ULBRA Torres, RS</p>
+        <dl>
+          <dt>Período</dt><dd>2023 a 2026, concluído</dd>
+          <dt>TCC</dt><dd>GYM BALANCE</dd>
+          <dt>Orientador</dt><dd>Daniel Ricardo de Souza</dd>
+        </dl>
       </div>
       <div class="edu-text">
         <p>No TCC, levei o GYM BALANCE da proposta até o deploy: levantei os requisitos com os três perfis de usuário, modelei o banco, escrevi a API e as telas, e integrei pagamento e notificações.</p>
-        <p>Depois da graduação, sigo estudando com projetos próprios, como a Pokédex, onde pratiquei consumo de API externa, cache em banco e deploy serverless.</p>
+      </div>
+      <div class="edu-card">
+        <h3>Inglês</h3>
+        <p>Yázigi Torres</p>
+        <dl>
+          <dt>Nível</dt><dd>Pré-intermediário</dd>
+          <dt>Carga</dt><dd>100 horas</dd>
+          <dt>Conclusão</dt><dd>Julho de 2025</dd>
+        </dl>
+      </div>
+      <div class="edu-text">
         <p>O inglês me ajuda a ler documentação, mensagens de erro e discussões técnicas direto na fonte, sem depender de tradução.</p>
       </div>
     </div>
